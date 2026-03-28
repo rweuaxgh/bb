@@ -1,88 +1,176 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>Fatima's 20th Anniversary 👑</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatima's Imperial 20th 👑</title>
     <style>
-        :root { --p: #ff85a1; --dp: #f72585; --g: #ffd700; --b: #0a0a0a; }
-        body { background: var(--b); color: white; font-family: 'Segoe UI', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; overflow-x: hidden; }
-        #auth-screen { text-align: center; z-index: 100; }
-        .pink-input { background: transparent; border: 2px solid var(--p); color: white; padding: 15px; border-radius: 15px; font-size: 1.2rem; text-align: center; outline: none; box-shadow: 0 0 15px var(--p); margin-bottom: 20px; }
-        #countdown-screen { display: none; text-align: center; font-size: 8rem; color: var(--g); text-shadow: 0 0 30px var(--g); font-family: monospace; }
-        #main-system { display: none; width: 90%; max-width: 600px; text-align: center; padding: 20px 0; }
-        .glass-card { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border-radius: 30px; padding: 30px; border: 1px solid var(--p); box-shadow: 0 0 40px rgba(255, 133, 161, 0.3); }
-        .hbd-text { font-size: 3rem; font-weight: 900; background: linear-gradient(to right, var(--p), var(--g), var(--dp)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin: 10px 0; }
-        #gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 25px; }
-        .img-item { width: 100%; height: 200px; object-fit: cover; border-radius: 20px; border: 2px solid var(--p); }
-        .btn { background: linear-gradient(45deg, var(--p), var(--dp)); color: white; border: none; padding: 15px 40px; border-radius: 50px; font-weight: bold; cursor: pointer; font-size: 1.1rem; }
-        .heart { position: fixed; top: -10%; animation: fall linear forwards; z-index: 50; }
-        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
+        :root { --gold: #d4af37; --red: #8b0000; --black: #050505; --fire: #ff4500; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--black); font-family: 'serif'; color: white; }
+
+        /* الشاشات السبعة */
+        .screen { position: fixed; width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 10; transition: opacity 1s; }
+        .active { display: flex; animation: fadeIn 1s; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: scale(1.1); } to { opacity: 1; transform: scale(1); } }
+
+        /* واجهة 1: الختم الإمبراطوري */
+        #s1 { background: radial-gradient(circle, var(--red), var(--black)); }
+        .seal { width: 140px; height: 140px; border: 6px double var(--gold); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--gold); box-shadow: 0 0 30px var(--red); margin-bottom: 20px; font-weight: bold; }
+        input { background: rgba(0,0,0,0.7); border: 2px solid var(--gold); color: var(--gold); padding: 15px; text-align: center; font-size: 1.2rem; width: 220px; outline: none; }
+        
+        /* واجهة 2: العد التنازلي */
+        #s2 { font-size: 10rem; color: var(--gold); text-shadow: 0 0 50px var(--gold); background: black; }
+
+        /* واجهة 3: التنين الواقعي */
+        #s3 { background: url('https://wallpaperaccess.com/full/1511252.jpg') center/cover; }
+        #s3::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.6); }
+        .dragon-box { position: relative; z-index: 2; }
+
+        /* تأثير انفجار النار */
+        #fire-fx { position: fixed; inset: 0; background: radial-gradient(circle, var(--fire), transparent); display: none; z-index: 100; opacity: 0; mix-blend-mode: screen; }
+        @keyframes fireBlast { 0% { opacity: 0; transform: scale(0.5); } 50% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.5); } }
+
+        /* واجهة 4: معرض صور الممثلة */
+        #s4 { background: #1a1a1a; }
+        .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 90%; max-width: 450px; }
+        .gallery img { width: 100%; height: 180px; object-fit: cover; border: 2px solid var(--gold); box-shadow: 0 0 15px black; }
+
+        /* واجهة 5: عهد العشرين */
+        #s5 { background: var(--red); font-size: 2rem; }
+        .big-num { font-size: 8rem; color: var(--gold); line-height: 1; }
+
+        /* واجهة 6: الفخامة الذهبية */
+        #s6 { background: white; color: black; }
+        .frame { border: 10px double black; padding: 30px; }
+
+        /* واجهة 7: الرسائل الملكية */
+        #s7 { background: linear-gradient(45deg, black, var(--gold), black); }
+        .msg-box { background: rgba(0,0,0,0.9); padding: 25px; border: 1px solid var(--gold); width: 85%; }
+        textarea { width: 100%; height: 80px; background: none; border: 1px solid var(--gold); color: white; margin: 10px 0; padding: 10px; }
+
+        button { background: var(--gold); color: black; border: none; padding: 12px 35px; font-weight: bold; cursor: pointer; margin-top: 15px; font-size: 1rem; }
+        
+        /* عناصر تساقط */
+        .drop { position: absolute; animation: fall 4s linear infinite; z-index: 50; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
     </style>
 </head>
 <body>
 
-    <div id="auth-screen">
-        <h2 style="color: var(--p);">أهلاً يا مبرمجة فاطمة 👑</h2>
-        <input type="password" id="pass" class="pink-input" placeholder="كلمة السر">
-        <br>
-        <button class="btn" onclick="checkPass()">فتح المفاجأة 🎁</button>
+    <audio id="audio"><source src="https://files.catbox.moe/cpw960.mp3" type="audio/mpeg"></audio>
+
+    <div id="s1" class="screen active">
+        <div class="seal">法提玛</div>
+        <h2 style="color:var(--gold)">至尊皇朝 (Fatima's Empire)</h2>
+        <input type="password" id="pass" placeholder="PASSWORD">
+        <button onclick="unlock()">ENTER DYNASTY 👑</button>
     </div>
 
-    <div id="countdown-screen">10</div>
+    <div id="s2" class="screen">5</div>
 
-    <div id="main-system">
-        <div class="glass-card">
-            <div class="hbd-text">HAPPY BIRTHDAY FATIMA!</div>
-            <div id="final-timer" style="color: var(--g); font-size: 1.2rem; margin-bottom: 20px; font-family: monospace;"></div>
+    <div id="s3" class="screen">
+        <div class="dragon-box">
+            <h1 style="font-size: 4rem; margin:0">🐲</h1>
+            <h1 style="color:var(--gold)">龙之魂 (Dragon Spirit)</h1>
+            <p>أهلاً بكِ في حضرة التنين الأسطوري</p>
+        </div>
+    </div>
 
-            <audio id="player" src="song,mp3.mpeg" loop></audio>
-            
-            <div id="gallery">
-                <img src="jpg.1.jpeg" class="img-item">
-                <img src="jpg.2.jpeg" class="img-item">
-                <img src="jpg.3.jpeg" class="img-item">
-                <img src="jpg.4.jpeg" class="img-item">
-            </div>
+    <div id="fire-fx"></div>
+
+    <div id="s4" class="screen">
+        <h2 style="color:var(--gold)">绝代华章 (Dynasty Beauty)</h2>
+        <div class="gallery">
+            <img src="jpg.1.jpeg"> <img src="jpg.2.jpeg">
+            <img src="jpg.3.jpeg"> <img src="jpg.4.jpeg">
+        </div>
+    </div>
+
+    <div id="s5" class="screen">
+        <div class="big-num">20</div>
+        <p>黄金时代 (The Golden Age)</p>
+    </div>
+
+    <div id="s6" class="screen">
+        <div class="frame">
+            <h1>女王陛下 (Queen Fatima)</h1>
+            <p>20 عاماً من الفخامة والسلطان</p>
+        </div>
+    </div>
+
+    <div id="s7" class="screen">
+        <div class="msg-box">
+            <h2 style="color:var(--gold)">皇室密信 (Royal Mail)</h2>
+            <form action="https://formspree.io/f/xpqoqooq" method="POST">
+                <textarea name="msg" placeholder="اكتبي رسالتكِ هنا..."></textarea><br>
+                <button type="submit">SEND TO QUEEN 💌</button>
+            </form>
         </div>
     </div>
 
     <script>
-        function checkPass() {
-            const p = document.getElementById('pass').value;
-            const player = document.getElementById('player');
-            if(p === "fatima20") {
-                player.play().catch(e => console.log("Audio play failed"));
-                document.getElementById('auth-screen').style.display = 'none';
-                startBigCountdown();
-            } else { alert("كلمة السر: fatima20"); }
+        let current = 1;
+        const music = document.getElementById('audio');
+
+        function unlock() {
+            if(document.getElementById('pass').value === "fatima20") {
+                music.play();
+                change(2);
+                startCounter();
+            } else { alert("ERROR!"); }
         }
 
-        function startBigCountdown() {
-            const screen = document.getElementById('countdown-screen');
-            screen.style.display = 'block';
-            let count = 10;
-            const timer = setInterval(() => {
+        function change(n) {
+            document.querySelector('.active').classList.remove('active');
+            document.getElementById('s' + n).classList.add('active');
+            current = n;
+        }
+
+        function startCounter() {
+            let count = 5;
+            let itv = setInterval(() => {
                 count--;
-                screen.innerText = count;
+                document.getElementById('s2').innerText = count;
                 if(count === 0) {
-                    clearInterval(timer);
-                    screen.style.display = 'none';
-                    document.getElementById('main-system').style.display = 'block';
-                    document.getElementById('player').play();
-                    startHearts();
+                    clearInterval(itv);
+                    change(3); // شاشة التنين
+                    setTimeout(fire, 3000); // إطلاق نار بعد 3 ثواني
                 }
             }, 1000);
         }
 
-        function startHearts() {
+        function fire() {
+            const fx = document.getElementById('fire-fx');
+            fx.style.display = 'block';
+            fx.style.animation = "fireBlast 1s forwards";
+            setTimeout(() => {
+                fx.style.display = 'none';
+                change(4); // شاشة الصور
+                runSaga();
+            }, 1000);
+        }
+
+        function runSaga() {
+            let saga = setInterval(() => {
+                if(current < 7) {
+                    change(current + 1);
+                } else {
+                    clearInterval(saga);
+                    drops();
+                }
+            }, 5000); // 5 ثواني لكل واجهة
+        }
+
+        function drops() {
             setInterval(() => {
-                const h = document.createElement('div');
-                h.className = 'heart';
-                h.innerHTML = ["🌸", "💖", "✨", "👑"][Math.floor(Math.random()*4)];
-                h.style.left = Math.random() * 100 + "vw";
-                h.style.animationDuration = (Math.random() * 3 + 2) + "s";
-                document.body.appendChild(h);
-                setTimeout(() => h.remove(), 5000);
+                let d = document.createElement('div');
+                d.className = 'drop';
+                d.innerHTML = ["👑", "✨", "🏮", "💎"][Math.floor(Math.random()*4)];
+                d.style.left = Math.random() * 100 + "vw";
+                d.style.fontSize = "25px";
+                document.body.appendChild(d);
+                setTimeout(() => d.remove(), 4000);
             }, 300);
         }
     </script>
