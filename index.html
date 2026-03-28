@@ -1,177 +1,339 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fatima's Imperial 20th 👑</title>
+    <title>法提玛女王的十一周王朝 👑</title>
     <style>
-        :root { --gold: #d4af37; --red: #8b0000; --black: #050505; --fire: #ff4500; }
-        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: var(--black); font-family: 'serif'; color: white; }
+        :root { 
+            --imperial-red: #8b0000; /* أحمر إمبراطوري عميق */
+            --gold: #c5a059; /* ذهبي ملكي خافت */
+            --bright-gold: #ffd700; /* ذهبي براق */
+            --charcoal: #1a1a1a; /* أسود فحمي للأطر */
+            --glass: rgba(255, 255, 255, 0.03); /* زجاجي خفيف جداً */
+            --fire: #ff4500; /* برتقالي ناري */
+            --w: #ffffff; 
+        }
+        
+        body { 
+            /* خلفية إمبراطورية حمراء فخمة كبداية */
+            background: var(--charcoal); 
+            background: radial-gradient(circle, var(--imperial-red) 0%, #4a0000 100%);
+            color: var(--w); 
+            font-family: 'Noto Sans SC', sans-serif; /* خط صيني عصري وأنيق */
+            margin: 0; display: flex; justify-content: center; align-items: center; 
+            min-height: 100vh; overflow-x: hidden; position: relative;
+            transition: background 2s, filter 2s; /* لتغيير الخلفية */
+        }
 
-        /* الشاشات السبعة */
-        .screen { position: fixed; width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 10; transition: opacity 1s; }
-        .active { display: flex; animation: fadeIn 1s; }
+        /* الطبقات العامة */
+        .screen { position: fixed; width: 100%; height: 100%; display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; z-index: 10; opacity: 0; transition: opacity 2s, filter 2s; }
+        .active { display: flex; animation: fadeIn 2s; }
         
         @keyframes fadeIn { from { opacity: 0; transform: scale(1.1); } to { opacity: 1; transform: scale(1); } }
 
-        /* واجهة 1: الختم الإمبراطوري */
-        #s1 { background: radial-gradient(circle, var(--red), var(--black)); }
-        .seal { width: 140px; height: 140px; border: 6px double var(--gold); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--gold); box-shadow: 0 0 30px var(--red); margin-bottom: 20px; font-weight: bold; }
-        input { background: rgba(0,0,0,0.7); border: 2px solid var(--gold); color: var(--gold); padding: 15px; text-align: center; font-size: 1.2rem; width: 220px; outline: none; }
-        
-        /* واجهة 2: العد التنازلي */
-        #s2 { font-size: 10rem; color: var(--gold); text-shadow: 0 0 50px var(--gold); background: black; }
+        /* العناصر الطافية الإمبراطورية (تساقط) */
+        #xiangyun-bg {
+            position: absolute; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 50'%3E%3Cpath d='M10 30c0-10 10-20 20-20h40c10 0 20 10 20 20v10H10V30z' fill='%23c5a059' fill-opacity='0.05'/%3E%3C/svg%3E");
+            background-repeat: repeat; background-size: 150px;
+            animation: moveClouds 20s linear infinite; z-index: 1;
+        }
 
-        /* واجهة 3: التنين الواقعي */
-        #s3 { background: url('https://wallpaperaccess.com/full/1511252.jpg') center/cover; }
-        #s3::after { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.6); }
-        .dragon-box { position: relative; z-index: 2; }
+        @keyframes moveClouds { from { background-position: 0 0; } to { background-position: 500px 500px; } }
 
-        /* تأثير انفجار النار */
-        #fire-fx { position: fixed; inset: 0; background: radial-gradient(circle, var(--fire), transparent); display: none; z-index: 100; opacity: 0; mix-blend-mode: screen; }
+        /* تأثير إطلاق النار السينمائي (Fire Blast Animation) */
+        #fire-fx { position: fixed; inset: 0; background: radial-gradient(circle, var(--fire), transparent); display: none; z-index: 100; opacity: 0; mix-blend-mode: screen; transition: opacity 1s, transform 1s; }
         @keyframes fireBlast { 0% { opacity: 0; transform: scale(0.5); } 50% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.5); } }
 
-        /* واجهة 4: معرض صور الممثلة */
+        /* الأطر الزخرفية الصينية (Chinese Lattice) في بعض الواجهات */
+        #lattice-bg {
+            position: absolute; width: 100%; height: 100%; display: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M0 0h40v40H0V0zm20 10l10 5 10-5-10-5-10 5z' fill='%23c5a059' fill-opacity='0.1'/%3E%3C/svg%3E");
+            background-repeat: repeat; animation: moveLattice 20s linear infinite;
+            z-index: 2; opacity: 0; transition: opacity 2s;
+        }
+
+        @keyframes moveLattice { from { background-position: 0 0; } to { background-position: 400px 400px; } }
+
+        /* الواجهة 1: بوابة الختم المحرمة */
+        #s1 { background: radial-gradient(circle, var(--imperial-red), #4a0000); }
+        .imperial-seal { width: 150px; height: 150px; border: 8px double var(--gold); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--gold); box-shadow: 0 0 40px rgba(139, 0, 0, 0.8); margin-bottom: 25px; font-family: 'Georgia', serif; font-weight: bold; }
+        input { background: rgba(0, 0, 0, 0.4); border: 2px solid var(--gold); color: white; padding: 20px; border-radius: 0; text-align: center; width: 280px; outline: none; font-size: 1.2rem; font-family: 'Courier New', monospace; letter-spacing: 3px; box-shadow: 0 0 20px rgba(197, 160, 89, 0.3); }
+
+        /* الواجهة 2: العد التنازلي الإمبراطوري */
+        #s2 { background: var(--black); font-size: 12rem; color: var(--bright-gold); text-shadow: 0 0 60px var(--bright-gold); font-weight: bold; font-family: 'Georgia', serif; }
+
+        /* الواجهة 3: بوابة العرش الإمبراطورية */
+        #s3 { background: #1a1a1a; }
+        .dynasty-card { background: var(--glass); backdrop-filter: blur(25px); border-radius: 5px; padding: 40px; border: 3px double var(--gold); box-shadow: 0 0 70px rgba(0, 0, 0, 0.9); position: relative; overflow: hidden; }
+
+        /* الواجهة 4: معرض الجمال (صور المئملة) */
         #s4 { background: #1a1a1a; }
-        .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 90%; max-width: 450px; }
-        .gallery img { width: 100%; height: 180px; object-fit: cover; border: 2px solid var(--gold); box-shadow: 0 0 15px black; }
+        .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin: 40px 0; }
+        .img-item { width: 100%; height: 250px; object-fit: cover; border-radius: 0; border: 2px solid var(--gold); transition: 0.6s; filter: sepia(30%); }
+        .img-item:hover { transform: scale(1.05); filter: sepia(0%); border-color: var(--bright-gold); }
 
-        /* واجهة 5: عهد العشرين */
-        #s5 { background: var(--red); font-size: 2rem; }
-        .big-num { font-size: 8rem; color: var(--gold); line-height: 1; }
+        /* الواجهة 5: قصر النار (حدث سينمائي) */
+        #s5 { background: #000; }
+        #fire-blast-screen { position: fixed; inset: 0; background: radial-gradient(circle, var(--fire), transparent); z-index: 100; opacity: 0; mix-blend-mode: screen; transition: opacity 1s, transform 1s; }
+        @keyframes fireAnim { 0% { opacity: 0; transform: scale(0.5); } 50% { opacity: 1; transform: scale(1.2); } 100% { opacity: 0; transform: scale(1.5); } }
 
-        /* واجهة 6: الفخامة الذهبية */
-        #s6 { background: white; color: black; }
-        .frame { border: 10px double black; padding: 30px; }
+        /* الواجهة 6: قاعة العقد الجديد */
+        #s6 { background: #1a1a1a; }
+        .hbd-text { font-size: 3.2rem; font-weight: 300; letter-spacing: 5px; background: linear-gradient(45deg, var(--gold), #fff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-family: 'Georgia', serif; margin-bottom: 20px; }
 
-        /* واجهة 7: الرسائل الملكية */
-        #s7 { background: linear-gradient(45deg, black, var(--gold), black); }
-        .msg-box { background: rgba(0,0,0,0.9); padding: 25px; border: 1px solid var(--gold); width: 85%; }
-        textarea { width: 100%; height: 80px; background: none; border: 1px solid var(--gold); color: white; margin: 10px 0; padding: 10px; }
+        /* الواجهة 7: عهد العشرين (صور المئملة) */
+        #s7 { background: #1a1a1a; }
 
-        button { background: var(--gold); color: black; border: none; padding: 12px 35px; font-weight: bold; cursor: pointer; margin-top: 15px; font-size: 1rem; }
+        /* الواجهة 8: قصر التألق (صور المئملة) */
+        #s8 { background: #1a1a1a; }
+
+        /* الواجهة 9: قاعة الوقار */
+        #s9 { background: #1a1a1a; }
+        .big-text { font-size: 4rem; color: var(--gold); font-weight: bold; font-family: 'Georgia', serif; }
+
+        /* الواجهة 10: عهد الفخامة (صور المئملة) */
+        #s10 { background: #1a1a1a; }
+
+        /* الواجهة 11: قصر الذكرى الذهبي */
+        #s11 { background: radial-gradient(circle, #ffd700 0%, var(--gold) 100%); color: var(--charcoal); }
+        .golden-card { background: rgba(255, 215, 0, 0.08); backdrop-filter: blur(20px); border: 4px solid var(--bright-gold); padding: 35px; border-radius: 0; box-shadow: 0 0 70px rgba(255, 215, 0, 0.3); position: relative; }
+        .message-box { margin-top: 40px; background: rgba(0,0,0,0.5); padding: 25px; border: 1px solid rgba(197, 160, 89, 0.2); }
+        textarea { width: 95%; height: 120px; background: rgba(0,0,0,0.3); border: 1px solid rgba(197, 160, 89, 0.4); color: #ddd; border-radius: 0; padding: 15px; resize: none; outline: none; margin-top: 20px; text-align: right; font-family: sans-serif; }
         
+        button { background: var(--gold); color: black; border: 2px solid var(--charcoal); padding: 15px 40px; font-weight: bold; cursor: pointer; margin-top: 25px; letter-spacing: 2px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: 0.3s; font-family: 'Courier New', monospace; }
+        button:hover { background: var(--bright-gold); transform: translateY(-2px); }
+
         /* عناصر تساقط */
-        .drop { position: absolute; animation: fall 4s linear infinite; z-index: 50; pointer-events: none; }
+        .gold-drop { position: absolute; animation: fall 4s linear infinite; color: var(--gold); pointer-events: none; }
         @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     </style>
 </head>
 <body>
 
-    <audio id="audio"><source src="https://files.catbox.moe/cpw960.mp3" type="audio/mpeg"></audio>
+    <div id="xiangyun-bg"></div>
 
     <div id="s1" class="screen active">
-        <div class="seal">法提玛</div>
-        <h2 style="color:var(--gold)">至尊皇朝 (Fatima's Empire)</h2>
-        <input type="password" id="pass" placeholder="PASSWORD">
-        <button onclick="unlock()">ENTER DYNASTY 👑</button>
+        <div class="imperial-seal">法<br>提玛</div>
+        <h2 style="color: var(--gold); font-weight: 300; letter-spacing: 5px; margin-bottom: 40px;">法提玛女王的十一周王朝</h2>
+        <input type="password" id="pass" class="imperial-input" placeholder="输入通行密码">
+        <br><br>
+        <button class="btn-imperial" onclick="unlock()">开启庆典 👑</button>
     </div>
 
-    <div id="s2" class="screen">5</div>
-
-    <div id="s3" class="screen">
-        <div class="dragon-box">
-            <h1 style="font-size: 4rem; margin:0">🐲</h1>
-            <h1 style="color:var(--gold)">龙之魂 (Dragon Spirit)</h1>
-            <p>أهلاً بكِ في حضرة التنين الأسطوري</p>
-        </div>
-    </div>
+    <div id="countdown-screen">10</div>
 
     <div id="fire-fx"></div>
 
+    <div id="s2" class="screen">10</div>
+
+    <div id="s3" class="screen">
+        <div class="dynasty-card">
+            <h1 style="font-size: 5rem; color: var(--gold);">🏮</h1>
+            <p style="color: var(--gold); font-size: 1.3rem;"> أهلاً بكِ في حضرة الإمبراطورة فاطمة 👑</p>
+            <p> 欢迎莅临法提玛女王的十一周王朝 👑</p>
+        </div>
+    </div>
+
     <div id="s4" class="screen">
-        <h2 style="color:var(--gold)">绝代华章 (Dynasty Beauty)</h2>
         <div class="gallery">
-            <img src="jpg.1.jpeg"> <img src="jpg.2.jpeg">
-            <img src="jpg.3.jpeg"> <img src="jpg.4.jpeg">
+            <img src="jpg.1.jpeg" class="img-item">
+            <img src="jpg.2.jpeg" class="img-item">
+            <img src="jpg.3.jpeg" class="img-item">
+            <img src="jpg.4.jpeg" class="img-item">
         </div>
     </div>
 
     <div id="s5" class="screen">
-        <div class="big-num">20</div>
-        <p>黄金时代 (The Golden Age)</p>
+        <div id="fire-blast-screen"></div>
+        <h1 style="color: var(--fire); font-size: 4rem;">龙火觉醒 🔥</h1>
+        <p> 神龙之火，庆贺女王诞辰</p>
     </div>
 
     <div id="s6" class="screen">
-        <div class="frame">
-            <h1>女王陛下 (Queen Fatima)</h1>
-            <p>20 عاماً من الفخامة والسلطان</p>
-        </div>
+        <div class="hbd-text">THE NEW DECADE</div>
+        <h2 style="color: var(--gold); font-size: 1.2rem; letter-spacing: 3px;"> أهلاً بكِ في عصر التألق والسلطان 🏮</h2>
+        <p style="font-size: 1rem; color: #aaa; padding: 0 10px;"> 大庆之年，法提玛女王荣光永驻</p>
     </div>
 
     <div id="s7" class="screen">
-        <div class="msg-box">
-            <h2 style="color:var(--gold)">皇室密信 (Royal Mail)</h2>
-            <form action="https://formspree.io/f/xpqoqooq" method="POST">
-                <textarea name="msg" placeholder="اكتبي رسالتكِ هنا..."></textarea><br>
-                <button type="submit">SEND TO QUEEN 💌</button>
-            </form>
+        <div class="gallery">
+            <img src="jpg.1.jpeg" class="img-item">
+            <img src="jpg.2.jpeg" class="img-item">
+            <img src="jpg.3.jpeg" class="img-item">
+            <img src="jpg.4.jpeg" class="img-item">
+        </div>
+    </div>
+
+    <div id="s8" class="screen">
+        <div class="gallery">
+            <img src="jpg.1.jpeg" class="img-item">
+            <img src="jpg.2.jpeg" class="img-item">
+            <img src="jpg.3.jpeg" class="img-item">
+            <img src="jpg.4.jpeg" class="img-item">
+        </div>
+    </div>
+
+    <div id="s9" class="screen">
+        <div class="big-text">法提玛女王</div>
+        <p>萬壽無疆，荣光永驻</p>
+    </div>
+
+    <div id="s10" class="screen">
+        <div class="gallery">
+            <img src="jpg.1.jpeg" class="img-item">
+            <img src="jpg.2.jpeg" class="img-item">
+            <img src="jpg.3.jpeg" class="img-item">
+            <img src="jpg.4.jpeg" class="img-item">
+        </div>
+    </div>
+
+    <div id="s11" class="screen">
+        <div class="golden-card">
+            <div class="hbd-text" style="background: linear-gradient(to right, #fff, var(--bright-gold), #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">IMPERIAL DECREE</div>
+            <p style="color: var(--imperial-red); font-size: 1.4rem; font-weight: bold; text-shadow: 0 0 20px var(--bright-gold);"> 祝女王诞辰快乐，荣光永驻 🥂</p>
+            
+            <div class="dynasty-msg">
+                اتركي لي كلمة للذكرى تصلني كرسالة إمبراطورية مختومة! <br>دعونا نخلد هذه اللحظات في قصر مفاجآتي.
+            </div>
+
+            <div class="message-box">
+                <form id="my-form" action="https://formspree.io/f/xpqoqooq" method="POST">
+                    <p style="margin:0; font-size: 1rem; color: var(--gold);"> 为我留言 (留言 مختومة)</p>
+                    <textarea name="message" required placeholder="请在这里写下您的祝愿..."></textarea>
+                    <br>
+                    <button id="submit-btn" type="submit" class="btn-imperial" style="padding: 10px 25px; font-size: 0.8rem; margin-top: 15px;"> 发送消息 💌</button>
+                </form>
+                <p id="status"></p>
+            </div>
+            
+            <p style="font-size: 0.7rem; color: rgba(197, 160, 89, 0.5); margin-top: 30px; font-family: monospace; letter-spacing: 1px;"> Developed with Love by Fatima | Legendary Dynasty Edition 👩‍💻</p>
         </div>
     </div>
 
     <script>
-        let current = 1;
-        const music = document.getElementById('audio');
+        let cur = 1;
+        const music = document.getElementById('music');
 
         function unlock() {
+            // الباسوورد الجديد: fatima20
             if(document.getElementById('pass').value === "fatima20") {
-                music.play();
-                change(2);
-                startCounter();
-            } else { alert("ERROR!"); }
+                document.getElementById('music').play().catch(e => console.log("Audio waiting"));
+                document.getElementById('s1').style.display = 'none';
+                startCD();
+            } else { alert("PASS ERROR: fatima20"); }
         }
 
-        function change(n) {
-            document.querySelector('.active').classList.remove('active');
-            document.getElementById('s' + n).classList.add('active');
-            current = n;
-        }
-
-        function startCounter() {
-            let count = 5;
-            let itv = setInterval(() => {
-                count--;
-                document.getElementById('s2').innerText = count;
-                if(count === 0) {
-                    clearInterval(itv);
-                    change(3); // شاشة التنين
-                    setTimeout(fire, 3000); // إطلاق نار بعد 3 ثواني
-                }
+        function startCD() {
+            const s = document.getElementById('s2');
+            s.style.display = 'flex';
+            let c = 5; // قللت الوقت لسرعة الانبهار
+            let t = setInterval(() => {
+                c--; s.innerText = c;
+                if(c === 0) { clearInterval(t); s.style.display = 'none'; transitionToDragonHall(); }
             }, 1000);
         }
 
-        function fire() {
-            const fx = document.getElementById('fire-fx');
-            fx.style.display = 'block';
-            fx.style.animation = "fireBlast 1s forwards";
+        function transitionToDragonHall() {
+            // تفعيل التنين الواقعي في الخلفية (تم حذف الصورة كما طلبتِ)
+            //document.getElementById('dragon-bg').style.display = 'block';
+            
+            // إظهار الواجهة الثانية بنعومة
+            const s3 = document.getElementById('s3');
+            s3.style.display = 'flex';
+            setTimeout(() => { s3.style.opacity = '1'; }, 10);
+            
+            document.getElementById('music').play();
+
+            // جدولة التتابع تلقائياً بين الـ 11 واجهة
+            setInterval(autoPlaySaga, 5000); // 5 ثواني لكل واجهة فخمة
+        }
+
+        function autoPlaySaga() {
+            // انتقال تلقائي فخم بين الواجهات الـ 11
+            if(cur < 11) {
+                // إخفاء الواجهة الحالية برفق
+                const currentScreen = document.getElementById('s' + cur);
+                currentScreen.style.opacity = '0';
+                setTimeout(() => { currentScreen.style.display = 'none'; }, 2000); // وقت الاختفاء
+
+                // الانتقال للواجهة التالية
+                cur++;
+                const nextScreen = document.getElementById('s' + cur);
+                nextScreen.style.display = 'flex';
+                setTimeout(() => { nextScreen.style.opacity = '1'; }, 10); // وقت الظهور
+
+                // أحداث خاصة عند الانتقال لواجهات معينة
+                if(cur === 5) {
+                    // قصر النار (حدث سينمائي)
+                    setTimeout(blastFire, 1000); // إطلاق نار بعد ثانية من ظهور الواجهة
+                } else if(cur === 11) {
+                    // قصر الذكرى الذهبي (النهائي)
+                    document.body.style.background = 'radial-gradient(circle, #ffd700 0%, var(--gold) 100%)';
+                    setInterval(createImperialParticles, 300); // بدء تساقط العناصر الإمبراطورية
+                }
+            } else {
+                // إذا وصلنا للواجهة الأخيرة
+                clearInterval(autoPlayTimer);
+            }
+        }
+
+        function blastFire() {
+            const fire = document.getElementById('fire-fx');
+            fire.style.display = 'block';
+            
+            // عاصفة النار تبدأ
             setTimeout(() => {
-                fx.style.display = 'none';
-                change(4); // شاشة الصور
-                runSaga();
-            }, 1000);
+                fire.style.transform = 'translate(-50%, -50%) scale(1.1)';
+                fire.style.opacity = '1';
+                // صوت إطلاق نار سينمائي (إذا كان مدعوماً في الأغنية)
+            }, 10);
+
+            // النار تتلاشى برفق
+            setTimeout(() => {
+                fire.style.transform = 'translate(-50%, -50%) scale(1.2)';
+                fire.style.opacity = '0';
+            }, 1500); // وقت بقاء النار قوية
+
+            // إخفاء عنصر النار تماماً
+            setTimeout(() => {
+                fire.style.display = 'none';
+                fire.style.transform = 'translate(-50%, -50%) scale(0.5)';
+            }, 2300); // وقت الانتهاء التام (لتجنب التداخل)
         }
 
-        function runSaga() {
-            let saga = setInterval(() => {
-                if(current < 7) {
-                    change(current + 1);
-                } else {
-                    clearInterval(saga);
-                    drops();
-                }
-            }, 5000); // 5 ثواني لكل واجهة
+        // التعامل مع Formspree
+        var form = document.getElementById("my-form");
+        async function handleSubmit(event) {
+          event.preventDefault();
+          var status = document.getElementById("status");
+          var data = new FormData(event.target);
+          fetch(event.target.action, {
+            method: form.method,
+            body: data,
+            headers: { 'Accept': 'application/json' }
+          }).then(response => {
+            if (response.ok) {
+              status.innerHTML = "تم الإرسال بنجاح! شكراً لكِ 💖"; // رسالة التأكيد بالعربي
+              form.reset();
+            } else { status.innerHTML = "حدث خطأ في الإرسال الإمبراطوري."; }
+          }).catch(error => { status.innerHTML = "هناك مشكلة في الاتصال بالسيرفر."; });
         }
+        form.addEventListener("submit", handleSubmit);
 
-        function drops() {
-            setInterval(() => {
-                let d = document.createElement('div');
-                d.className = 'drop';
-                d.innerHTML = ["👑", "✨", "🏮", "💎"][Math.floor(Math.random()*4)];
-                d.style.left = Math.random() * 100 + "vw";
-                d.style.fontSize = "25px";
-                document.body.appendChild(d);
-                setTimeout(() => d.remove(), 4000);
-            }, 300);
+        // عناصر طافية إمبراطورية (تساقط)
+        function createImperialParticles() {
+            const h = document.createElement('div');
+            h.className = 'gold-drop';
+            // رموز فخمة
+            h.innerHTML = ["🏮", "🌸", "👑", "💎", "福", "喜", "寿"][Math.floor(Math.random()*7)];
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.fontSize = (Math.random() * 20 + 20) + "px"; // أحجام مختلفة
+            h.style.animationDuration = (Math.random() * 3 + 4) + "s"; // سرعات مختلفة
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 7000);
         }
     </script>
 </body>
